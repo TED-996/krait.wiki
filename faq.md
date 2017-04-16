@@ -46,7 +46,7 @@ Let's say you're trying to create an MVC page at `/folder/page`. Obviously, a fo
 
 		mvc.set_init_ctrl(page.PageController(arg1, arg2))  # arguments are whaterver the controller expects (for example, the request)
 		```
-	* Then, let's create the view. Create a file named `site_root/.view/folder/page.html`. This is an usual HTML page that can also reference variables in the controller. See the pyml syntax (TODO) for details. The variable `ctrl` references the object given as an argument to `mvc.set_init_ctrl()` in the routable page (use like `@ctrl.attr1`).  
+	* Then, let's create the view. Create a file named `site_root/.view/folder/page.html`. This is an usual HTML page that can also reference variables in the controller. See the pyml syntax [available here](/TED-996/krait/wiki/pyml) for details. The variable `ctrl` references the object given as an argument to `mvc.set_init_ctrl()` in the routable page (use like `@ctrl.attr1`).  
 	**IMPORTANT: The view must set its content-type. This is achieved with the following code:**
 		```
 		@{set_content_type(ext="html")}
@@ -62,7 +62,7 @@ Let's say you are trying to create a Python script at `/folder/script`. Just dro
 Let's say you are trying to create a Python script at `/folder/script`. In a file named `script.py` placed in the appropriate directory, run `response = krait.ResponseRedirect('your_destination_url')` along with any scripts you'd like to run.
 
 7. How to create a Python script with output?  
-Just create a `.pyml` file with a large `@{ ... }` block and an `@expression` statement at the end. If you can't change the extension, don't forget to call `set_content_type()`. Alternatively, instead of the `@{ ... }` block you can `@import` a file from a hidden folder, like `.py`.
+Just create a `.pyml` file with a large `@{ ... }` block and an `@expression` statement at the end. If you can't change the extension, don't forget to call `set_content_type()`. Alternatively, instead of the `@{ ... }` block you can `@import` a Python script from a hidden folder, like `.py` (like this: `@import ".py/subdirectory/script.py".
 
 8. How to use form data?
 	* You will use the `request` variable set by Krait. If you are in a function in an imported module, it's not directly available, so you will have to pass it as an argument. For example, if you are in a class `ctrl.my_controller.MyController` and need the request, add the request as a constructor argument, and pass it when setting the controller (in the routable page) like this: `mvc.set_init_ctrl(my_controller.MyController(request))`.
