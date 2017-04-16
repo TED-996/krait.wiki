@@ -62,7 +62,7 @@ Let's say you are trying to create a Python script at `/folder/script`. Just dro
 Let's say you are trying to create a Python script at `/folder/script`. In a file named `script.py` placed in the appropriate directory, run `response = krait.ResponseRedirect('your_destination_url')` along with any scripts you'd like to run.
 
 7. How to create a Python script with output?  
-Just create a `.pyml` file with a large `@{ ... }` block and an `@expression` statement at the end. If you can't change the extension, don't forget to call `set_content_type()`. Alternatively, instead of the `@{ ... }` block you can `@import` a Python script from a hidden folder, like `.py` (like this: `@import ".py/subdirectory/script.py".
+Just create a `.pyml` file with a large `@{ ... }` block and an `@expression` statement at the end. If you can't change the extension, don't forget to call `set_content_type()`. Alternatively, instead of the `@{ ... }` block you can `@import` a Python script from a hidden folder, like `.py` (like this: `@import ".py/subdirectory/script.py"`).
 
 8. How to use form data?
 	* You will use the `request` variable set by Krait. If you are in a function in an imported module, it's not directly available, so you will have to pass it as an argument. For example, if you are in a class `ctrl.my_controller.MyController` and need the request, add the request as a constructor argument, and pass it when setting the controller (in the routable page) like this: `mvc.set_init_ctrl(my_controller.MyController(request))`.
