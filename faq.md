@@ -9,7 +9,7 @@
 ## How to do X
 
 1. How to create a simple non-MVC page or css/js/png/etc file?  
-You just drop any file inside `site_root` or any directory and it will be served, as long 
+You just drop any file inside `site_root` or any directory and it will be served, as long as there is no directory (or file) in its path with a leading dot (these pages will just 404).
 
 2. How can I access the request from Python / the controller / etc.  
 	* Important: Krait sets variables only in the **global scope**. This means code directly called by Krait: `.config/init.py` and the routable pages. That means, these are not available inside imported modules, and need to be passed as arguments (for example, controllers often have `request` as a constructor argument).
@@ -62,7 +62,7 @@ Let's say you are trying to create a Python script at `/folder/script`. Just dro
 Let's say you are trying to create a Python script at `/folder/script`. In a file named `script.py` placed in the appropriate directory, run `response = krait.ResponseRedirect('your_destination_url')` along with any scripts you'd like to run.
 
 7. How to create a Python script with output?  
-Just create a `.pyml` file with a large `@{ ... }` block and an `@expression` statement at the end. If you can't change the extension, don't forget to call `set_content_type()`.
+Just create a `.pyml` file with a large `@{ ... }` block and an `@expression` statement at the end. If you can't change the extension, don't forget to call `set_content_type()`. Alternatively, instead of the `@{ ... }` block you can `@import` a file from a hidden folder, like `.py`.
 
 8. How to use form data?
 	* You will use the `request` variable set by Krait. If you are in a function in an imported module, it's not directly available, so you will have to pass it as an argument. For example, if you are in a class `ctrl.my_controller.MyController` and need the request, add the request as a constructor argument, and pass it when setting the controller (in the routable page) like this: `mvc.set_init_ctrl(my_controller.MyController(request))`.
