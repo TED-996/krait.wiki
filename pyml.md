@@ -63,9 +63,9 @@ Pyml syntax is inspired by ASP.NET MVC Razor syntax.
 
 		<p>Index is 0</p>
 
-		<p>Index is 0</p>
+		<p>Index is 1</p>
 
-		<p>Index is 0</p>
+		<p>Index is 2</p>
 
 	```  
 	Note that everything (including whitespace and newlines) around the blocks is kept. This is usually not an issue.
