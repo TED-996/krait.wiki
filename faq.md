@@ -9,7 +9,7 @@
 ## How to do X
 
 1. How to create a simple non-MVC page or css/js/png/etc file?  
-You just drop any file inside `site_root` or any directory and it will be served, as long as there is no directory (or file) in its path with a leading dot (these pages will just 404).
+You just drop any file inside `site_root` or any directory and it will be served, as long as there is no directory (or file) in its path with a leading dot (these pages will just 404 - use this to hide pages, such as scripts, from clients).
 
 2. How can I access the request from Python / the controller / etc.  
 	* Important: Krait sets variables only in the **global scope**. This means code directly called by Krait: `.config/init.py` and the routable pages. That means, these are not available inside imported modules, and need to be passed as arguments (for example, controllers often have `request` as a constructor argument).
